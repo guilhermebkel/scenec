@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applySiteVersion, applySitemapDate, formatLongDate } from "./site-version.mjs";
 
-const NOW = new Date("2026-12-03T10:00:00Z");
+const NOW = "2026-12-03";
 const HTML = [
   "<p>MIT license. Version 0.1.0, page updated <time datetime=\"2026-10-31\">October 31, 2026</time>.</p>",
   "\"softwareVersion\": \"0.1.0\",",
@@ -56,9 +56,11 @@ describe("applySitemapDate()", () => {
 });
 
 describe("formatLongDate()", () => {
-  it("writes the month in English and uses the UTC day", () => {
-    const late = new Date("2026-01-01T23:30:00Z");
+  it("writes the month in English without a leading zero on the day", () => {
+    expect(formatLongDate("2026-01-01")).toBe("January 1, 2026");
+  });
 
-    expect(formatLongDate(late)).toBe("January 1, 2026");
+  it("rejects a date that is not YYYY-MM-DD", () => {
+    expect(() => formatLongDate("January 1")).toThrow("Expected a date as YYYY-MM-DD, got January 1");
   });
 });

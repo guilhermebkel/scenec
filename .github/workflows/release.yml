@@ -97,7 +97,7 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Set the version and the date on the landing page
-        run: node scripts/site-version.mjs "$VERSION"
+        run: node scripts/site-version.mjs "$VERSION" "$(date -u +%F)"
       # Why: CI already ran the checks on this commit; the package ships dist/, which is not committed, so the release only builds it.
       - name: Build the package
         run: pnpm build
