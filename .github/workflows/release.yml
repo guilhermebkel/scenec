@@ -1,5 +1,6 @@
 name: Release
 
+# Why: a release also publishes the landing page (site/) with the new version, so the site and the package always carry the same version; a push that only changes site/ is not published until the next release.
 on:
   workflow_dispatch:
     inputs:
@@ -65,7 +66,8 @@ jobs:
     permissions:
       contents: write
       id-token: write
-      actions: write
+    outputs:
+      version: ${{ steps.bump.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +82,7 @@ jobs:
         run: npm install -g npm@^11.5.1
       - run: pnpm install --frozen-lockfile
       - name: Bump the version in package.json
+        id: bump
         env:
           BUMP: ${{ inputs.bump }}
         run: |
@@ -96,6 +99,7 @@ jobs:
             echo "IS_TAGGED=true" >> "$GITHUB_ENV"
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Set the version and the date on the landing page
         run: node scripts/site-version.mjs "$VERSION" "$(date -u +%F)"
       # Why: CI already ran the checks on this commit; the package ships dist/, which is not committed, so the release only builds it.
@@ -128,7 +132,30 @@ jobs:
           else
             gh release create "v$VERSION" --title "v$VERSION" --generate-notes --verify-tag
           fi
-      - name: Publish the landing page with the new version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+
+  pages:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ needs.release.outputs.version }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # Why: deploy-pages lists the artifacts right after the upload and sometimes sees none ("Found 0 artifact(s)"); a short wait lets the list catch up.
+      - run: sleep 10
+      - id: deployment
+        uses: actions/deploy-pages@v4
