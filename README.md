@@ -224,7 +224,7 @@ Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.
 
 ```bash
 pnpm install
-pnpm check   # typecheck, lint, dead code, duplication, tests, build, package checks and visual baselines
+pnpm check   # typecheck, lint, dead code, duplication, tests, build, package checks, landing page checks (SEO, landmarks, budgets, Lighthouse) and visual baselines
 ```
 
 ---

@@ -36,3 +36,5 @@
 | best-of-N | Renders N variants of free parameters and keeps the one with the best critique score (`best`), written as `<name>.yaml` next to the SVG. | search, genetic |
 | plane mode | The 2.5D layout with slots and depth. | scene mode |
 | map mode | The layout that draws a route over the map of Europe. | geo |
+| landing page | The static site in `site/`, published at each release (ADR 0013). | website, homepage, docs |
+| budget | A size limit of `site/` checked by `pnpm check:budgets`, set in ADR 0014. | quota, limit |

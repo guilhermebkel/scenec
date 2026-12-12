@@ -1,0 +1,14 @@
+{
+  "name": "scenec",
+  "short_name": "scenec",
+  "description": "scenec compiles a YAML scene into an SVG and tells your AI, in text, what it drew and what is wrong.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFF8EE",
+  "theme_color": "#D9643A",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

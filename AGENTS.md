@@ -38,6 +38,10 @@ pnpm test:visual     # the 157 baselines; add --update to rewrite them
 pnpm check           # everything above; what CI runs
 pnpm check:pack      # package size and contents
 pnpm check:licenses  # runtime dependency licenses
+pnpm check:seo       # the landing page in site/: metadata, JSON-LD, robots, sitemap, llms.txt (docs/seo-standards.md)
+pnpm check:landmarks # the landing page: skip link, one main, header and footer, labelled sections, image alt
+pnpm check:budgets   # the weight of the landing page (HTML, CSS, JS, images, fonts) and its font rules
+pnpm perf            # Lighthouse on the landing page, mobile and desktop, median of 3; needs Chromium (CHROME_PATH or pnpm exec playwright install chromium)
 ```
 
 ## Rules
@@ -52,7 +56,17 @@ pnpm check:licenses  # runtime dependency licenses
 - The README quotes counts (assets, kits, recipes, baselines). When one of them changes, update `README.md` in the same PR.
 - No comments by default. A comment starts with `Why:` and sits above the line whose hidden rule it explains.
 - When behavior or vocabulary changes, update `GLOSSARY.md`, the docs or an ADR in the same PR.
+- The landing page says the same thing in `site/index.html` (the text and the JSON-LD), `site/llms.txt` and `README.md`: change them together in one PR.
+- A budget or a Lighthouse threshold is never raised or lowered to pass; a raise of a budget needs a line in ADR 0014.
 - Every rule in `docs/code-standards.md` is enforced on all of `src`; there is no relaxed-rules list.
+
+## How to act on a task
+
+| When | Read | Run |
+| --- | --- | --- |
+| Landing page metadata, structured data, robots, sitemap or `llms.txt` | `docs/seo-standards.md`, `docs/adr/0014-performance-and-seo-checks.md` | `pnpm check:seo` |
+| Landing page markup, skip link, sections or images | `docs/seo-standards.md` | `pnpm check:landmarks` |
+| Landing page weight, fonts or images | `docs/adr/0014-performance-and-seo-checks.md` | `pnpm check:budgets`, `pnpm perf` |
 
 ## Agent skills
 
